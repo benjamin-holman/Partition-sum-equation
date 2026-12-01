@@ -119,7 +119,7 @@ $$p(n) - p(n-1) \approx \frac{\pi}{\sqrt{6n}}p(n)$$
 Hence, with all our assumptions we get that the probability of any integer being a partition number of a certain size is 
 $$\frac{\sqrt{6n}}{p(n)\pi}$$
 
-##Expected number of solutions for each z
+## Expected number of solutions for each z
 
 For this we fix z and check if $p(z)-p(x)$ is a partition number.
 The number of solutions for each z is then 
@@ -135,7 +135,7 @@ Outside of this window the probability is 0 as we saw in the search method.
 Let $N = p(z) - p(x)$. We get 
 \frac{1}{2} p(z) ≤ N ≤ p(z-1).
 
-##Bounding terms
+## Bounding terms
 
 Consider $p(m-1) < N ≤ p(m)$, so the gap around N is $p(m-1) < N ≤ p(m)$.
 Since $\frac{1}{2}p(z) ≤ N ≤ p(m)$ we now get.
