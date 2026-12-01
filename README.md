@@ -106,7 +106,7 @@ Since $f''(n) = O(n^{-3/2})$, $f'(\xi) = f'(n) + O(n^{-3/2})$. The $\frac{1}{n}$
 $$\log p(n) - \log p(n-1) \approx \frac{\pi}{\sqrt{6n}}$$
 
 Using properties of logs we get
-$$\frac{p(n)}{p(n-1)} \approx e^{\frac{\pi}{\sqrt(6*n)}}$$
+$$\frac{p(n)}{p(n-1)} \approx e^{\frac{\pi}{\sqrt{6n}}}$$
 
 $$p(n) - p(n-1) = p(n)(1-\frac{p(n-1)}{p(n)})$$
 $$p(n) - p(n-1) \approx p(n)(1-e^{-\frac{\pi}{\sqrt(6*n)}})$$
@@ -118,3 +118,41 @@ $$p(n) - p(n-1) \approx \frac{\pi}{\sqrt{6n}}p(n)$$
 
 Hence, with all our assumptions we get that the probability of any integer being a partition number of a certain size is 
 $$\frac{\sqrt{6n}}{p(n)\pi}$$
+
+##Expected number of solutions for each z
+
+For this we fix z and check if $p(z)-p(x)$ is a partition number.
+The number of solutions for each z is then 
+
+$$E(z) = \sum_{x} P(p(z)-p(z) is a partition number)$$
+
+We sum over the search window
+
+$$p(z) - p(z-1) ≤ p(x) ≤ \frac{1}{2} p(z)$$
+
+Outside of this window the probability is 0 as we saw in the search method.
+
+Let $N = p(z) - p(x)$. We get 
+\frac{1}{2} p(z) ≤ N ≤ p(z-1).
+
+##Bounding terms
+
+Consider $p(m-1) < N ≤ p(m)$, so the gap around N is $p(m-1) < N ≤ p(m)$.
+Since $\frac{1}{2}p(z) ≤ N ≤ p(m)$ we now get.
+
+$$p(m) - p(m-1) ≥ \frac{\pi}{\sqrt{6z}}\frac{p(z)}{2}$$
+
+Thus the probability that N is a partition number becomes.
+
+$$P(N is a partition number) ≤ \frac{2\sqrt{6z}}{p(z)\pi}$$
+
+Returning to the number of solutions for each z we get and noting that there are fewer than z values of x in the window.
+
+$$E(z) ≤ z \frac{2\sqrt{6z}}{p(z)\pi} = \frac{2\sqrt{6z}}{\pi}\frac{z^{3/2}}{p(z)}$$
+
+Now since we want to find the total number of solutions to the equation we sum over all z. Due the the Hardy-Ramanujan formula for integer partitions we see that summing over all z will converge.
+
+Thus we can expect that their are finitely many partition numbers.
+
+
+
