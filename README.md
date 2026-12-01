@@ -122,17 +122,18 @@ $$\frac{\sqrt{6n}}{p(n)\pi}$$
 ## Expected number of solutions for each z
 
 For this we fix z and check if $p(z)-p(x)$ is a partition number.
-The number of solutions for each z is then 
+Let $N = p(z) - p(x)$. and let $P(N)$ be the probability that p(n) is a partition number.
+We get the number of solutions for each z is then 
 
-$$E(z) = \sum_{x} P(p(z)-p(z) is a partition number)$$
+$$E(z) = \sum_{x} P(N)$$
 
 We sum over the search window
 
 $$p(z) - p(z-1) ≤ p(x) ≤ \frac{1}{2} p(z)$$
 
 Outside of this window the probability is 0 as we saw in the search method.
+Thus we get 
 
-Let $N = p(z) - p(x)$. We get 
 \frac{1}{2} p(z) ≤ N ≤ p(z-1).
 
 ## Bounding terms
@@ -144,7 +145,7 @@ $$p(m) - p(m-1) ≥ \frac{\pi}{\sqrt{6z}}\frac{p(z)}{2}$$
 
 Thus the probability that N is a partition number becomes.
 
-$$P(N is a partition number) ≤ \frac{2\sqrt{6z}}{p(z)\pi}$$
+$$P(N) ≤ \frac{2\sqrt{6z}}{p(z)\pi}$$
 
 Returning to the number of solutions for each z we get and noting that there are fewer than z values of x in the window.
 
